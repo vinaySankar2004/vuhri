@@ -11,6 +11,13 @@ A lesson starts as a proposal from real use. Once accepted, it changes an operat
 - Status: proposed
 ```
 
+## 2026-12-09: Treat a budget overflow as a trade-off
+
+- Evidence: Right after the budgets landed, the three course spaces sat at 792 to 797 of 800 words during final week. The learner said budgets will keep being hit as vuhri grows without end, and that each time is an informed trade-off: raise the budget, which larger context makes affordable up to a point, or denormalize by splitting one document into several, and be patient with the choice.
+- Proposed change: A split-or-raise section in `method/context-map.md`. `scripts/check-context.mjs` honors per-file raises for private files in `local/settings/budgets.json`, each with a reason and date, and lists them on every run. Shared budgets change in the script with a lesson. `AGENTS.md`, `close-session`, `consolidate`, and the 2026-12-09 migration point to the section, and the deep clean revisits every raise.
+- Scope and exclusions: Applies to every budgeted file. A raise never covers a file whose parts are separable.
+- Status: accepted
+
 ## 2026-12-09: Budget the files a session reads to resume
 
 - Evidence: At the second deep clean, the budgeted files (`AGENTS.md`, `NOW.md`, `PROFILE.md`) had held since 2026-11-03, while unbudgeted ones roughly doubled: two preference files reached 814 and 940 words, the artifact index 1757, and three space `CONTEXT.md` files passed 1800, with logs growing inside them. The close-session freshness pass asked for brevity, but nothing checked it. `DECISIONS.md` restated whole method sections. The lesson log had no entry after 2026-10-09 although two skills and several rules were added, so its count never triggered a deep clean.

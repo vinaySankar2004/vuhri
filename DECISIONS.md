@@ -6,7 +6,11 @@ Choices that stay settled until new evidence changes them. Each records the choi
 
 ### Budget every file a session reads to resume
 
-Word budgets now cover space `CONTEXT.md` files, preference files, and the artifact index, as well as the entry files. Between the deep cleans of 2026-11-03 and 2026-12-09 those unbudgeted files roughly doubled while the budgeted ones held, so a limit works where a reminder did not. Detail moves to a sibling file one link away. See `scripts/check-context.mjs`.
+Word budgets now cover space `CONTEXT.md` files, preference files, and the artifact index, as well as the entry files. Between the deep cleans of 2026-11-03 and 2026-12-09 those unbudgeted files roughly doubled while the budgeted ones held, so a limit works where a reminder did not.
+
+### Decide each budget overflow on its trade-off
+
+The workspace grows without end, so files will keep reaching their budgets. A budget is a prompt to decide, not a ceiling: split a file whose parts are separable, or raise the budget, with a recorded reason, when everything in it is live and read together. Larger context windows make raises affordable up to a point, and every raise is revisited at the next deep clean. See `method/context-map.md`.
 
 ## 2026-10-08
 

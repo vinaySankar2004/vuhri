@@ -74,4 +74,4 @@ A quick inquiry needs no closure; sustained work closes with `close-session`. If
 - Follow `method/writing.md` for every user-visible word.
 - Commit only through `commit-changes`, and only as the role in `method/housekeeping.md` allows.
 - Run the checks a change earns, and `npm run check` before calling repository work complete. Never claim a check passed unless it ran.
-- Record each rule once and link to it. A file near its budget in `scripts/check-context.mjs` moves detail one link away.
+- Record each rule once and link to it. A file at its word budget is split or has its budget raised, decided as `method/context-map.md` says.

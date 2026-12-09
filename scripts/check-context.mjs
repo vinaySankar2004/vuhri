@@ -33,10 +33,36 @@ async function exists(file) {
   }
 }
 
+// A file that reaches its budget is split or has its budget raised, decided case
+// by case (method/context-map.md). Raises for private files live in
+// local/settings/budgets.json, so personal paths stay out of this repository.
+const raisesFile = 'local/settings/budgets.json'
+let raises = {}
+const raised = []
+if (await exists(raisesFile)) {
+  try {
+    raises = JSON.parse(await readFile(raisesFile, 'utf8'))
+  } catch (error) {
+    failures.push(`${raisesFile} is not valid JSON: ${error.message}`)
+  }
+  for (const [file, raise] of Object.entries(raises)) {
+    if (!file.startsWith('local/')) failures.push(`${raisesFile} raises ${file}; shared budgets change in this script, with a lesson.`)
+    if (!Number.isInteger(raise?.budget) || !raise?.reason || !raise?.date) {
+      failures.push(`${raisesFile}: the raise for ${file} needs a whole-number budget, a reason, and a date.`)
+    }
+  }
+}
+
 async function measure(file, budget) {
+  const name = file.split(path.sep).join('/')
+  const raise = name.startsWith('local/') ? raises[name] : undefined
+  if (raise?.budget) {
+    raised.push(`${name} at ${raise.budget} (${raise.reason})`)
+    budget = raise.budget
+  }
   const words = (await readFile(file, 'utf8')).split(/\s+/).filter(Boolean).length
   checked += 1
-  if (words > budget) failures.push(`${file} is ${words} words, over its ${budget} word budget.`)
+  if (words > budget) failures.push(`${name} is ${words} words, over its ${budget} word budget.`)
 }
 
 async function walk(dir, depth) {
@@ -65,8 +91,9 @@ for (const {dir, match, budget, depth = 1, private: isPrivate} of groups) {
 if (failures.length) {
   console.error('Context check failed:')
   for (const failure of failures) console.error(`- ${failure}`)
-  console.error('Move detail to the file it belongs to, such as a sibling log or reference file, and link to it.')
+  console.error('Split the file, moving separable parts one link away, or raise its budget with a reason. See method/context-map.md.')
   process.exit(1)
 }
 
 console.log(`Context check passed for ${checked} file(s).`)
+for (const line of raised) console.log(`- Raised: ${line}`)

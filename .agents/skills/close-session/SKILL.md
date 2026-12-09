@@ -24,7 +24,7 @@ Apply the same discipline to every document the session created or edited, such 
 
 - It states the current status. Rewrite the status lines the session changed and delete what resolved.
 - Each fact lives in one place. Replace a repeat with a link.
-- It stays within its budget in `scripts/check-context.mjs`. Logs, histories, and procedures go to a sibling file the `CONTEXT.md` links to.
+- It stays within its word budget. At the budget, split it or raise the budget, as `method/context-map.md` decides.
 
 An explicit user rule from the session goes into `local/` once, where it belongs. A public rule changed because of what the session saw gets its entry in `lessons/log.md`.
 

@@ -6,7 +6,7 @@ Maintainers add an entry whenever a change alters the shape of `local/`, such as
 
 ## 2026-12-09: Word budgets for spaces and preferences
 
-- `npm run check:context` now also holds each space's `CONTEXT.md` to 800 words, each file in `preferences/` to 500, and `artifacts/index.md` to 800. Offer to bring any file over budget down: logs, histories and procedures move to a sibling file the `CONTEXT.md` links to, and a preference file holding several separate rules splits into one file per rule, each with its line in `PROFILE.md`. Ask before rewording the person's own text.
+- `npm run check:context` now also holds each space's `CONTEXT.md` to 800 words, each file in `preferences/` to 500, and `artifacts/index.md` to 800. For any file over budget, offer the choice in `method/context-map.md`: split it, moving logs, histories and procedures to a sibling file and giving each separate preference its own file and `PROFILE.md` line, or raise that file's budget in the new optional `settings/budgets.json` with the reason. Ask before rewording the person's own text.
 
 ## 2026-11-03: Drop the unused memory settings
 

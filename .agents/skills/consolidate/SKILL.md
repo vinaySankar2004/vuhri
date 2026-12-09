@@ -12,7 +12,7 @@ Rules drift as lessons land in whichever file was open, and notes go stale as wo
 Measure before reading: word counts now against the last clean (`git log` in each repository), so the pass starts with what grew. Then read every place a rule can live:
 
 - Public: `AGENTS.md`, `method/`, `.agents/skills/`, `DECISIONS.md`, `MIGRATIONS.md`, `lessons/log.md`, `templates/`.
-- Personal: `local/PROFILE.md`, `local/preferences/`, `local/settings/`, `local/README.md`, and each space's `CONTEXT.md`.
+- Personal: `local/PROFILE.md`, `local/preferences/`, `local/settings/` (including each budget raise in `budgets.json`, kept only while its reason holds), `local/README.md`, and each space's `CONTEXT.md`.
 - Any agent-private memory, which should hold only a pointer to `local/`.
 - Working context: `local/NOW.md`, `local/artifacts/index.md`, `local/sessions/index.md`, and each space's position and open threads.
 
@@ -27,7 +27,7 @@ For each rule, decide where it belongs, then what is wrong with it:
 - Stale: it describes a tool, file, or decision that no longer exists. Delete it rather than annotate it.
 - Contradicted: the later explicit statement wins. Keep the earlier one's evidence if it still informs scope.
 - Unenforced: a rule that keeps failing gets a check, not more words.
-- Finished or bloated: resolved threads leave the working context, logs and procedures move to a sibling file, and wordy passages are cut to what a reader needs.
+- Finished or bloated: resolved threads leave the working context, and wordy passages are cut to what a reader needs. A file still at its budget is split or raised, as `method/context-map.md` decides.
 
 ## Propose, then apply
 
