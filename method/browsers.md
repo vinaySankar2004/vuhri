@@ -35,6 +35,9 @@ them and pass on what matters:
 
 - **Reddit.** Both browsers refuse it as "not allowed due to safety restrictions", even when
   the person is signed in. Seen 2026-11-19.
+- **Amazon.** Both browsers refuse amazon.ca the same way. It worked in Chrome on
+  2026-12-03, signed in, and was refused in both on 2026-12-07; Chrome refused amazon.in
+  the same day.
 
 Claude in Chrome is Anthropic's extension. It works in new tabs of the person's real Chrome,
 with the sign-ins they already have there. Recent Chrome on macOS can use passkeys saved in
