@@ -58,5 +58,3 @@ Project memory stores verified local evidence. It does not teach future work fro
 - `failures.md` connects observed problems to fixes and regression checks.
 - `lessons.md` holds possible generalizations until another use or deliberate test supports them.
 - `library/candidates.md` tracks reusable motion language and components without prematurely stabilizing APIs.
-
-This mirrors the ICM principle that stages communicate through inspectable files while keeping stable reference material separate from per-run work.

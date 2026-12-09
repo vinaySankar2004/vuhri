@@ -4,6 +4,10 @@ Changes that require an existing `local/` to be aligned. After an update, `npm r
 
 Maintainers add an entry whenever a change alters the shape of `local/`, such as a template, settings file, folder, or file format, and set `aligned_through` in `templates/local/settings/housekeeping.json` to the entry's date. Paths below are relative to `local/`.
 
+## 2026-12-09: Word budgets for spaces and preferences
+
+- `npm run check:context` now also holds each space's `CONTEXT.md` to 800 words, each file in `preferences/` to 500, and `artifacts/index.md` to 800. Offer to bring any file over budget down: logs, histories and procedures move to a sibling file the `CONTEXT.md` links to, and a preference file holding several separate rules splits into one file per rule, each with its line in `PROFILE.md`. Ask before rewording the person's own text.
+
 ## 2026-11-03: Drop the unused memory settings
 
 - `settings/memory.yaml` was never read by any script or method, and its `local_only` setting did not match how people back up `local/`. The template no longer has it. Offer to move this person's copy to the Trash.

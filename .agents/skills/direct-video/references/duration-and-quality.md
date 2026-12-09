@@ -11,11 +11,7 @@ Duration changes the directing problem. Use these bands as workflow limits, then
 | 45 to 90 seconds | Mini case study, educational or launch narrative | Sections, motif continuity, multiple proof moments, full narration and caption plan |
 | More than 90 seconds | Long-form explainer, demo, lesson, case study | Modular chapters, separate sequence verification, stronger source and continuity management |
 
-## Initial product quality envelope
-
-Treat 2 to 45 seconds as the default high-polish envelope for rapid creation. Work from 45 to 90 seconds is supported, but it needs a stronger script, more review surfaces, and chapter-level verification. Above 90 seconds, route to a long-form workflow rather than promising the same rapid iteration profile.
-
-This is a production boundary, not a claim that long videos cannot be excellent.
+2 to 45 seconds is the rapid high-polish envelope. Past 45 seconds, promise more review rounds rather than the same rapid iteration.
 
 ## Time budget
 

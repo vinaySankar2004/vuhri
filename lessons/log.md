@@ -1,6 +1,6 @@
 # Lesson log
 
-Use this format:
+A lesson starts as a proposal from real use. Once accepted, it changes an operational part of vuhri, or records a deliberate decision to leave it unchanged. A commit that changes a public rule because of something seen in use adds its lesson here in the same commit; `npm run housekeeping` counts these to decide when a deep clean is due. Newest first, in this format:
 
 ```markdown
 ## YYYY-MM-DD: short title
@@ -10,6 +10,13 @@ Use this format:
 - Scope and exclusions:
 - Status: proposed
 ```
+
+## 2026-12-09: Budget the files a session reads to resume
+
+- Evidence: At the second deep clean, the budgeted files (`AGENTS.md`, `NOW.md`, `PROFILE.md`) had held since 2026-11-03, while unbudgeted ones roughly doubled: two preference files reached 814 and 940 words, the artifact index 1757, and three space `CONTEXT.md` files passed 1800, with logs growing inside them. The close-session freshness pass asked for brevity, but nothing checked it. `DECISIONS.md` restated whole method sections. The lesson log had no entry after 2026-10-09 although two skills and several rules were added, so its count never triggered a deep clean.
+- Proposed change: Extend `scripts/check-context.mjs` to space `CONTEXT.md` files (800 words), preference files (500) and the artifact index (800). Move logs and procedures to sibling files, and split preference files that hold several rules. Cut `DECISIONS.md` to the choice and its reason. Require a lesson entry in the same commit as a public rule change from use, and fold `lessons/index.md` into this log.
+- Scope and exclusions: Session records and this log are evidence and keep their length. Video references were cut only where they duplicated each other. A first budget of 400 for preferences forced cutting real evidence, so it is 500.
+- Status: accepted
 
 ## 2026-10-09: Read pages without side effects, inside the extension's tab group
 

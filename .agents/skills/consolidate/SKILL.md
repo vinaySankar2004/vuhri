@@ -5,34 +5,37 @@ description: Deep-clean vuhri's rules and working notes so each rule has one hom
 
 # Consolidate rules and notes
 
-Rules drift as lessons land in whichever file was open at the time, and notes go stale as work finishes. This pass restores one home per rule and fresh working context. A user consolidates only their own `local/`; public files are the maintainer's.
+Rules drift as lessons land in whichever file was open, and notes go stale as work finishes. This pass restores one home per rule and lean working context. A user consolidates only their own `local/`; public files are the maintainer's.
 
 ## Inventory
 
-Read every place a rule can live:
+Measure before reading: word counts now against the last clean (`git log` in each repository), so the pass starts with what grew. Then read every place a rule can live:
 
 - Public: `AGENTS.md`, `method/`, `.agents/skills/`, `DECISIONS.md`, `MIGRATIONS.md`, `lessons/log.md`, `templates/`.
-- Personal: `local/PROFILE.md`, `local/preferences/`, `local/settings/`, and the constraints in each space's `CONTEXT.md`.
-- Any agent-private memory. It should hold only a pointer to `local/`.
-- Working context: `local/NOW.md`, each space's open threads and current position, and `local/artifacts/index.md`.
+- Personal: `local/PROFILE.md`, `local/preferences/`, `local/settings/`, `local/README.md`, and each space's `CONTEXT.md`.
+- Any agent-private memory, which should hold only a pointer to `local/`.
+- Working context: `local/NOW.md`, `local/artifacts/index.md`, `local/sessions/index.md`, and each space's position and open threads.
+
+Many spaces can be cleaned in parallel, one helper per group of spaces, while the main pass takes the rules. Review every helper's diff before committing.
 
 ## Classify
 
-For each rule, decide where it belongs, then flag what is wrong with it:
+For each rule, decide where it belongs, then what is wrong with it:
 
-- Belongs: everyone goes to `method/` or a skill; this person to `local/preferences/`; one space to that space; a machine fact to `local/settings/environment.md`.
-- Duplicated: keep the most specific home and link from the others.
-- Stale: it describes a tool, file, or decision that no longer exists. Delete it rather than annotating it.
-- Contradicted: the later explicit statement wins. Keep the earlier one's evidence in the record if it still informs scope.
-- Unenforced: a rule that keeps failing deserves a check, not more words.
-- Finished or bloated: resolved threads leave the working context, and wordy passages are cut to what a reader needs.
+- Belongs: everyone goes to `method/` or a skill, this person to `local/preferences/`, one space to that space, a machine fact to `local/settings/environment.md`.
+- Duplicated: keep the most specific home and link from the others. `DECISIONS.md` records the choice and why, never the method's how.
+- Stale: it describes a tool, file, or decision that no longer exists. Delete it rather than annotate it.
+- Contradicted: the later explicit statement wins. Keep the earlier one's evidence if it still informs scope.
+- Unenforced: a rule that keeps failing gets a check, not more words.
+- Finished or bloated: resolved threads leave the working context, logs and procedures move to a sibling file, and wordy passages are cut to what a reader needs.
 
 ## Propose, then apply
 
-Show a migration map: rule, current home, target home, reason. Apply it on approval. Update every link to a moved rule. When a change alters the shape of `local/`, add a `MIGRATIONS.md` entry.
+Show a migration map: rule, current home, target home, reason. Apply it on approval, or straight away when the person asked for the whole pass done. Update every link to a moved rule. When a change alters the shape of `local/`, add a `MIGRATIONS.md` entry.
 
 ## Verify
 
-- `npm run check` passes, including the word budgets in `scripts/check-context.mjs`.
+- `npm run check` passes, including the budgets in `scripts/check-context.mjs`.
+- Links inside `local/` resolve: from `local/`, run `node ../scripts/check-links.mjs` and ignore hits inside dependencies and nested repositories.
 - Walk test: from `AGENTS.md`, any task reaches its governing file within two reads.
-- Record the date as `last_consolidation` in `local/settings/housekeeping.json`. Add a lesson only if a rule's meaning changed.
+- Record the date as `last_consolidation` in `local/settings/housekeeping.json`. Log a lesson when a rule's meaning or a check changed.

@@ -3,17 +3,22 @@ import path from 'node:path'
 import process from 'node:process'
 
 // Every file an agent loads carries a context cost. The entry files are read at
-// the start of every session, so they hold routing and live state only. Detail
-// belongs in the method, skill, space, or record it describes, one link away.
+// the start of every session, so they hold routing and live state only. The
+// files a session reads to resume work stay lean too: between two deep cleans
+// the unbudgeted ones doubled while the budgeted ones held. Detail belongs in
+// the method, skill, space file, or record it describes, one link away.
 const fixed = [
   {file: 'AGENTS.md', budget: 700},
   {file: 'local/NOW.md', budget: 450, private: true},
   {file: 'local/PROFILE.md', budget: 400, private: true},
+  {file: 'local/artifacts/index.md', budget: 800, private: true},
 ]
 const groups = [
   {dir: 'method', match: (name) => name.endsWith('.md'), budget: 1000},
   {dir: '.agents/skills', match: (name) => name.endsWith('SKILL.md'), budget: 800, depth: 2},
   {dir: '.agents/skills', match: (name) => name.includes('/references/') && name.endsWith('.md'), budget: 1000, depth: 3},
+  {dir: 'local/preferences', match: (name) => name.endsWith('.md'), budget: 500, private: true},
+  {dir: 'local/spaces', match: (name) => name.endsWith('/CONTEXT.md'), budget: 800, depth: 2, private: true},
 ]
 
 const failures = []
@@ -50,7 +55,8 @@ for (const {file, budget, private: isPrivate} of fixed) {
   else if (!isPrivate) failures.push(`${file} is missing.`)
 }
 
-for (const {dir, match, budget, depth = 1} of groups) {
+for (const {dir, match, budget, depth = 1, private: isPrivate} of groups) {
+  if (isPrivate && !(await exists(dir))) continue
   for (const file of await walk(dir, depth)) {
     if (match(file.split(path.sep).join('/'))) await measure(file, budget)
   }
@@ -59,7 +65,7 @@ for (const {dir, match, budget, depth = 1} of groups) {
 if (failures.length) {
   console.error('Context check failed:')
   for (const failure of failures) console.error(`- ${failure}`)
-  console.error('Keep entry files to routing and live state. Move detail to the file it belongs to and link to it.')
+  console.error('Move detail to the file it belongs to, such as a sibling log or reference file, and link to it.')
   process.exit(1)
 }
 

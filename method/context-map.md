@@ -1,38 +1,27 @@
 # Context map
 
-vuhri uses spaces for durable working context and shared concept records for knowledge that crosses spaces.
+Spaces hold durable working context. Shared concept records hold knowledge that crosses spaces.
 
 ## Spaces
 
-A space can represent an inquiry, topic, course, exam, paper, project, or practice track. Type helps routing but does not impose a complete folder tree.
+A space is an inquiry, topic, course, exam, paper, project, or practice track. Its type helps routing but imposes no folder tree.
 
-Every durable space has a concise `CONTEXT.md` that states its purpose, level, current target, constraints, source priority, current position, relationships, and open threads when those fields apply.
+Every space has a `CONTEXT.md` that a session reads to resume: purpose, level, current target, constraints, source priority, current position, relationships, and open threads, as each applies. It stays within its word budget. Logs, histories, procedures, and reference detail go in sibling files it links to.
 
-Folders appear when they gain content. A small space may have only `CONTEXT.md` and `sessions/`. A large space may add sources, targets, attempts, assessments, artifacts, misconceptions, and an archive.
+Folders appear when they gain content. A small space may have only `CONTEXT.md` and `sessions/`. A large one may add sources, targets, attempts, assessments, artifacts, misconceptions, and an archive.
 
 ## Concepts and targets
 
-Reusable concepts live under `local/knowledge/`. A space links to those concepts and records context-specific targets.
-
-For example, binary search may require loop-invariant proofs in a university exam and search-on-answer recognition in interview practice. Evidence and expectations remain scoped even when the underlying concept is shared.
+Reusable concepts live under `local/knowledge/`. A space links to them and records its own targets. Binary search may need loop-invariant proofs for a university exam and search-on-answer recognition for interviews: the concept is shared, the evidence and expectations stay scoped.
 
 ## Relationships
 
-Use ordinary Markdown links to express relationships such as prerequisite, assessed by, applied in, contrasts with, source for, attempted in, misunderstood in, or artifact for. Add small metadata fields only when they improve routing or deterministic checks.
+Ordinary Markdown links express relationships such as prerequisite, assessed by, applied in, contrasts with, source for, attempted in, or artifact for. Add metadata fields only when they improve routing or a check.
 
 ## Progressive loading
 
-Load context in this order and stop when enough is known:
-
-1. Root teaching rules
-2. `local/NOW.md` and `local/PROFILE.md`
-3. Relevant space context and index
-4. Relevant learner records
-5. Relevant concept records
-6. Specific sources, attempts, assessments, or artifacts
-
-An unrelated quick inquiry should not inherit yesterday's active topic.
+Load in this order and stop when enough is known: `AGENTS.md`; `local/NOW.md` and `local/PROFILE.md`; the relevant space; learner records; concept records; then specific sources, attempts, assessments, or artifacts. An unrelated quick inquiry does not inherit yesterday's topic.
 
 ## Lifecycle
 
-Spaces may be active, paused, completed, or archived. Archived spaces remain searchable but do not load by default. Preserve links when splitting, merging, renaming, or reopening spaces.
+Spaces are active, paused, completed, or archived. Archived spaces stay searchable but do not load by default. Keep links working when splitting, merging, renaming, or reopening.

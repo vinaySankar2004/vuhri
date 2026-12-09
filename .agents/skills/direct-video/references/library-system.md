@@ -6,18 +6,7 @@ Use this reference to grow a reusable arsenal without turning one successful vid
 
 ### Semantic primitives
 
-Small verbs that communicate a change: reveal, trace, gate, compare, transform, accumulate, rank, focus, balance, fracture, resolve, and hand off.
-
-Each entry records:
-
-- communicative job;
-- required state in;
-- state change;
-- attention path;
-- useful variants;
-- failure conditions;
-- compatible subjects and layouts;
-- available implementations.
+Small verbs that communicate a change, defined in the [directing dictionary](directing-dictionary.md). A registry entry, below, adds its level, implementations, and evidence.
 
 ### Composition patterns
 
